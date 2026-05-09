@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太阳系行星距离可视化</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>太阳系行星距离可视化</h1>
+            <p class="subtitle">探索太阳系的奥秘</p>
+        </header>
+        
+        <nav class="view-nav">
+            <button class="view-btn active" data-view="solar-system">🌍 太阳系</button>
+            <button class="view-btn" data-view="satellites">🛰️ 卫星与探测器</button>
+            <button class="view-btn" data-view="comparison">⚖️ 对比模式</button>
+            <button class="view-btn" data-view="quiz">📝 小测验</button>
+        </nav>
+        
+        <div class="view-container">
+            <div class="view active" id="view-solar-system">
+                <div class="main-content">
+                    <div class="canvas-container">
+                        <canvas id="solarSystem"></canvas>
+                    </div>
+                    
+                    <div class="info-panel" id="infoPanel">
+                        <div class="info-header">
+                            <h2>行星信息</h2>
+                            <span class="close-btn" id="closeInfo">&times;</span>
+                        </div>
+                        <div class="info-content" id="infoContent">
+                            <p class="placeholder">点击任意行星查看详细信息</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <div class="slider-container">
+                        <label for="timeSpeed">公转速度：<span id="speedValue">1x</span></label>
+                        <input type="range" id="timeSpeed" min="0" max="100" step="0.1" value="1">
+                    </div>
+                    <div class="stats-container">
+                        <h3>访问统计</h3>
+                        <div id="statsDisplay">加载中...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view" id="view-satellites">
+                <div class="main-content">
+                    <div class="canvas-container">
+                        <canvas id="satellitesCanvas"></canvas>
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="info-header">
+                            <h2>探测器信息</h2>
+                        </div>
+                        <div class="info-content" id="satelliteInfo">
+                            <p class="placeholder">点击探测器查看详细信息</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <div class="slider-container">
+                        <label for="satelliteTimeSpeed">时间速度：<span id="satelliteSpeedValue">1x</span></label>
+                        <input type="range" id="satelliteTimeSpeed" min="0" max="50" step="0.1" value="1">
+                    </div>
+                    <div class="legend-container">
+                        <h3>图例</h3>
+                        <div class="legend-grid" id="satelliteLegend"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view" id="view-comparison">
+                <div class="comparison-controls">
+                    <div class="planet-selector">
+                        <label>选择行星 A：</label>
+                        <select id="planetA">
+                            <option value="0">水星</option>
+                            <option value="1">金星</option>
+                            <option value="2" selected>地球</option>
+                            <option value="3">火星</option>
+                            <option value="4">木星</option>
+                            <option value="5">土星</option>
+                            <option value="6">天王星</option>
+                            <option value="7">海王星</option>
+                        </select>
+                    </div>
+                    <div class="planet-selector">
+                        <label>选择行星 B：</label>
+                        <select id="planetB">
+                            <option value="0">水星</option>
+                            <option value="1">金星</option>
+                            <option value="2">地球</option>
+                            <option value="3" selected>火星</option>
+                            <option value="4">木星</option>
+                            <option value="5">土星</option>
+                            <option value="6">天王星</option>
+                            <option value="7">海王星</option>
+                        </select>
+                    </div>
+                    <div class="slider-container">
+                        <label>时间速度：<span id="comparisonSpeedValue">1x</span></label>
+                        <input type="range" id="comparisonTimeSpeed" min="0" max="50" step="0.1" value="1">
+                    </div>
+                </div>
+                
+                <div class="comparison-canvas-container">
+                    <div class="comparison-half">
+                        <h3>行星 A</h3>
+                        <canvas id="comparisonCanvasA"></canvas>
+                    </div>
+                    <div class="comparison-half">
+                        <h3>行星 B</h3>
+                        <canvas id="comparisonCanvasB"></canvas>
+                    </div>
+                </div>
+                
+                <div class="comparison-stats">
+                    <div id="comparisonStats" class="stats-grid"></div>
+                </div>
+            </div>
+            
+            <div class="view" id="view-quiz">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2>🪐 行星排序小测验</h2>
+                        <p class="quiz-description">将行星按距离太阳从近到远的顺序排列（用鼠标拖拽排序）</p>
+                    </div>
+                    
+                    <div class="quiz-stats">
+                        <span>当前得分：<strong id="quizScore">0</strong></span>
+                        <span>最高分：<strong id="quizHighScore">0</strong></span>
+                    </div>
+                    
+                    <div class="quiz-content">
+                        <div class="sortable-list" id="sortableList">
+                        </div>
+                        
+                        <div class="quiz-actions">
+                            <button class="quiz-btn" id="checkAnswer">✅ 检查答案</button>
+                            <button class="quiz-btn secondary" id="newQuiz">🔄 重新开始</button>
+                        </div>
+                        
+                        <div class="quiz-result" id="quizResult"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
